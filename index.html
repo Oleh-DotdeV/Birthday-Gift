@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="title" content="Happy Birthday Website 2.0 | Aoudumber Bade">
+  <meta name="github" content="https://github.com/Aoudumber-Bade">
+  <title>Birthday Gift Animation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <!-- ❤️ Floating Heart Cursor Script (restored and working) -->
+  <script type="text/javascript">
+  var colours = ['#ff3366', '#ff6699', '#ff33cc', '#ff99cc', '#ff66b2', '#ff0066']; 
+  var minisize = 16; 
+  var maxisize = 28; 
+  var hearts = 66; 
+  var over_or_under = "over"; 
+
+  var x = ox = 400;
+  var y = oy = 300;
+  var swide = 800;
+  var shigh = 600;
+  var sleft = sdown = 0;
+  var herz = [];
+  var herzx = [];
+  var herzy = [];
+  var herzs = [];
+  var kiss = false;
+
+  if (typeof('addRVLoadEvent') != 'function') function addRVLoadEvent(funky) {
+    var oldonload = window.onload;
+    if (typeof(oldonload) != 'function') window.onload = funky;
+    else window.onload = function() {
+      if (oldonload) oldonload();
+      funky();
+    }
+  }
+
+  addRVLoadEvent(mwah);
+
+  function mwah() { if (document.getElementById) {
+    var i, heart;
+    for (i = 0; i < hearts; i++) {
+      heart = createDiv("auto", "auto");
+      heart.style.visibility = "hidden";
+      heart.style.zIndex = (over_or_under == "over") ? "1001" : "0";
+      heart.style.color = colours[i % colours.length];
+      heart.style.pointerEvents = "none";
+      heart.style.opacity = 0.75;
+      heart.appendChild(document.createTextNode(String.fromCharCode(9829)));
+      document.body.appendChild(heart);
+      herz[i] = heart;
+      herzy[i] = false;
+    }
+    set_scroll();
+    set_width();
+    herzle();
+  }}
+
+  function herzle() {
+    var c;
+    if (Math.abs(x - ox) > 1 || Math.abs(y - oy) > 1) {
+      ox = x;
+      oy = y;
+      for (c = 0; c < hearts; c++) if (herzy[c] === false) {
+        herz[c].firstChild.nodeValue = String.fromCharCode(9829);
+        herz[c].style.left = (herzx[c] = x - minisize / 2) + "px";
+        herz[c].style.top = (herzy[c] = y - minisize) + "px";
+        herz[c].style.fontSize = minisize + "px";
+        herz[c].style.fontWeight = 'normal';
+        herz[c].style.visibility = 'visible';
+        herzs[c] = minisize;
+        break;
+      }
+    }
+    for (c = 0; c < hearts; c++) if (herzy[c] !== false) blow_me_a_kiss(c);
+    setTimeout(herzle, 40);
+  }
+
+  document.onmousedown = pucker;
+  document.onmouseup = function() { clearTimeout(kiss); };
+
+  function pucker() {
+    ox = -1;
+    oy = -1;
+    kiss = setTimeout(pucker, 100);
+  }
+
+  function blow_me_a_kiss(i) {
+    herzy[i] -= herzs[i] / minisize + i % 2;
+    herzx[i] += (i % 5 - 2) / 5;
+    if (herzy[i] < sdown - herzs[i] || herzx[i] < sleft - herzs[i] || herzx[i] > sleft + swide - herzs[i]) {
+      herz[i].style.visibility = "hidden";
+      herzy[i] = false;
+    }
+    else if (herzs[i] > minisize + 2 && Math.random() < .5 / hearts) break_my_heart(i);
+    else {
+      if (Math.random() < maxisize / herzy[i] && herzs[i] < maxisize) herz[i].style.fontSize = (++herzs[i]) + "px";
+      herz[i].style.top = herzy[i] + "px";
+      herz[i].style.left = herzx[i] + "px";
+    }
+  }
+
+  function break_my_heart(i) {
+    herz[i].firstChild.nodeValue = String.fromCharCode(9676);
+    herz[i].style.fontWeight = 'bold';
+    herzy[i] = false;
+    setTimeout(() => herz[i].style.visibility = "hidden", 400);
+  }
+
+  document.onmousemove = mouse;
+  function mouse(e) {
+    if (e) { y = e.pageY; x = e.pageX; }
+    else { set_scroll(); y = event.y + sdown; x = event.x + sleft; }
+  }
+
+  window.onresize = set_width;
+  function set_width() {
+    var sw_min = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    var sh_min = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+    swide = sw_min;
+    shigh = sh_min;
+  }
+
+  window.onscroll = set_scroll;
+  function set_scroll() {
+    sdown = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    sleft = window.pageXOffset || document.documentElement.scrollLeft || document.body.scrollLeft || 0;
+  }
+
+  function createDiv(height, width) {
+    var div = document.createElement("div");
+    div.style.position = "absolute";
+    div.style.height = height;
+    div.style.width = width;
+    div.style.overflow = "hidden";
+    div.style.backgroundColor = "transparent";
+    return div;
+  }
+  </script>
+</head>
+
+<body>
+  <!-- 👇 Your entire original content (untouched) -->
+  <!-- START -->
+  <div id="wrapper">
+    <div class="flag__birthday">
+      <img src="./images/1.png" alt="" width="350" class="flag__left">
+      <img src="./images/1.png" alt="" width="350" class="flag__right">
+    </div>
+
+    <section class="hero">
+      <div class="content">
+        <div class="left">
+          <div class="title">
+            <h1 class="happy">
+              <span style="--t: 4s;">H</span>
+              <span style="--t: 4.2s;">a</span>
+              <span style="--t: 4.4s;">p</span>
+              <span style="--t: 4.6s;">p</span>
+              <span style="--t: 4.8s;">y</span>
+            </h1>
+            <h1 class="birthday">
+              <span style="--t: 5s;">B</span>
+              <span style="--t: 5.2s;">i</span>
+              <span style="--t: 5.4s;">r</span>
+              <span style="--t: 5.6s;">t</span>
+              <span style="--t: 5.8s;">h</span>
+              <span style="--t: 6s;">d</span>
+              <span style="--t: 6.2s;">a</span>
+              <span style="--t: 6.4s;">y</span>
+            </h1>
+            <div class="hat">
+              <img src="./images/hat.png" alt="" width="130">
+            </div>
+          </div>
+
+          <div class="date__of__birth">
+            <span></span>
+          </div>
+
+          <div class="letter-icon">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+        </div>
+
+
+        <div class="right">
+          <div class="box__account">
+            <div class="image">
+              <img src="./images/img.png" alt="">
+            </div>
+            <div class="name">
+              <i class="fa-solid fa-heart"></i>
+              <span>Лізаа</span>
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="balloon_one">
+              <img width="100px" src="./images/balloon1.png" alt="">
+            </div>
+            <div class="balloon_two">
+              <img width="100px" src="./images/balloon2.png" alt="">
+            </div>
+          </div>
+
+          <div class="cricle">
+            <div class="text__cricle">
+              <span style="--i: 1;">h</span>
+              <span style="--i: 2;">a</span>
+              <span style="--i: 3;">p</span>
+              <span style="--i: 4;">p</span>
+              <span style="--i: 5;">y</span>
+              <span style="--i: 6;">-</span>
+              <span style="--i: 7;">b</span>
+              <span style="--i: 8;">i</span>
+              <span style="--i: 9;">r</span>
+              <span style="--i: 10;">t</span>
+              <span style="--i: 11;">h</span>
+              <span style="--i: 12;">d</span>
+              <span style="--i: 13;">a</span>
+              <span style="--i: 14;">y</span>
+              <span style="--i: 15;">-</span>
+            </div>
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="decorate_star star1" style="--t: 15s;"></div>
+    <div class="decorate_star star2" style="--t: 15.2s;"></div>
+    <div class="decorate_star star3" style="--t: 15.4s;"></div>
+    <div class="decorate_star star4" style="--t: 15.6s;"></div>
+    <div class="decorate_star star5" style="--t: 15.8s;"></div>
+
+    <div class="decorate_flower--one" style="--t: 15s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--two" style="--t: 15.3s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--three" style="--t: 15.6s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+
+    <div class="decorate_bottom">
+      <img src="./images/decorate.png" alt="" width="100">
+    </div>
+    <div class="smiley__icon">
+      <img src="./images/smiley_icon.png" alt="" width="100">
+    </div>
+  </div>
+
+
+  <section class="letter-section">
+      <div class="letter-wrapper">
+          <!-- ========================= -->
+          <!-- Slide 1 -->
+          <!-- ========================= -->
+          <div class="letter-slide slide1">
+              <div class="letter-container">
+                  <div class="letter-image">
+                      <img src="./images/photo_2026.png" alt="">
+                  </div>
+                  <div class="letter-text">
+                      <h2>Happy Birthday ❤️</h2>
+                      <p>
+                          Лізунька ми всі вітаємо тебе з днем народження!🎉🎉
+                          В цей особливий для всіх день, рівно 17 років тому, 
+                          з неба впала зірочка і прилетіла в невеличке містечко — Шпола.
+                          І ця зірочка — це ТИ!!!!❤️✨🎁
+                      </p>
+                  </div>
+              </div>
+          </div>
+          <!-- ========================= -->
+          <!-- Slide 2 -->
+          <!-- ========================= -->
+          <div class="letter-slide slide2">
+              <img src="./images/img_v/5.png" class="floating-photo photo5" alt="">
+              <img src="./images/img_v/6.jpg" class="floating-photo photo6" alt="">
+              <img src="./images/img_v/7.png" class="floating-photo photo7" alt="">
+              <img class="gif" src="./images/mewmew.gif">
+
+              <div class="letter-container1">
+                  <div class="photo-placeholder"></div>
+                  <div class="letter-text">
+                      <h2>Від нас - для ТЕБЕ 🌸</h2>
+                      <p>
+                          Тому побажаємо тобі: міцного здоров'я в ручки, 
+                          в ножки і в животик трошки; 
+                          залізних нервів, бо найближчі роки точно будуть не легкі; 
+                          багацько грошей шоб ти жила як каралєва ночі; 
+                          ну і найголовніше на сьогоднішній день бажаємо тобі легкого 
+                          вступу в омріяний університет і шоб тебе не прибило шахедом в Києві
+                      </p>
+                  </div>
+              </div>
+          </div>
+          <!-- ========================= -->
+          <!-- Slide 3 -->
+          <!-- ========================= -->
+
+          <div class="letter-slide slide3">
+              <img class="gif1" src="./images/img_v/6kA.gif">
+              <img class="gif2" src="./images/img_v/nTt.gif">
+
+              <div class="letter-container">
+                  <div class="letter-image">
+                      <video autoplay muted loop playsinline>
+                          <source src="./images/img_v/video.mp4" type="video/mp4">
+                          Ваш браузер не підтримує відео.
+                      </video>
+                  </div>
+                  <div class="letter-text">
+                      <h2>Твори без меж 🎨</h2>
+                      <p>
+                          І нехай твоя творчість не обмежується лише на аркуші паперу, 
+                          хай твоїм полотном стане стіна, а фарбами — гімно! 
+                          Та навіть на схилі літ залишайся slay бабцею. 
+                          Любимо і пишаємось тобою.💖💖💖
+                      </p>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </section>
+
+
+    <section class="moments-section">
+      <h2 class="moments-title">
+          Moments
+      </h2>
+      <div class="moments-gallery">
+
+        <div class="frame frame1" style="--r:-8deg">
+            <img class="photo" src="./images/img_v/1.jpg">
+        </div>
+
+        <div class="frame frame2" style="--r:9deg">
+            <img class="photo" src="./images/img_v/2.jpg">
+        </div>
+
+        <span class="decor decor1">
+            <img src="./images/mewmew.gif">
+        </span>
+
+        <div class="frame frame3" style="--r:-5deg">
+            <img class="photo" src="./images/img_v/11.jpg">
+        </div>
+
+        <div class="frame frame4" style="--r:11deg">
+            <img class="photo" src="./images/img_v/4.jpg">
+        </div>
+
+        <span class="decor decor2">✨</span>
+
+        <span class="decor decor3">
+          <img src="./images/img_v/jendigitalart-cat-133.gif" alt="">
+        </span>
+
+        <div class="frame frame5" style="--r:-12deg">
+            <img class="photo" src="./images/img_v/3.jpg">
+        </div>
+
+        <span class="decor decor4">🎉🎉</span>
+
+        <div class="frame frame6" style="--r:7deg">
+            <img class="photo" src="./images/img_v/8.jpg">
+        </div>
+
+        <div class="frame frame7" style="--r:7deg">
+            <img class="photo" src="./images/img_v/9.jpg">
+        </div>
+
+        <div class="frame frame8" style="--r:-12deg">
+            <img class="photo" src="./images/img_v/10.jpg">
+        </div>
+
+        <span class="decor decor5">
+          <div class="cloud-photo">
+            <div class="cloud-border"></div>
+              <img src="./images/img_v/12.jpg" alt="">
+          </div>
+        </span>
+
+        <div class="frame frame9" style="--r:-8deg">
+            <img class="photo" src="./images/img_v/13.jpg">
+        </div>
+
+        <div class="frame frame10" style="--r:-3deg">
+            <img class="photo" src="./images/img_v/14.jpg">
+        </div>
+
+        <div class="frame frame11" style="--r:6deg">
+            <img class="photo" src="./images/img_v/15.jpg">
+        </div>
+
+        <span class="decor decor6">
+            <img src="./images/img_v/16.gif">
+        </span>
+
+    </div>
+    </section>
+
+    <section class="chamoments-section">
+      <h2 class="chamoments-title">
+          Гігі-Гага
+      </h2>
+      <div class="chamoments-gallery">
+
+        <div class="chaframe chaframe1" style="--r:-8deg">
+            <img class="chaphoto" src="./images/img_v/18.jpg">
+        </div>
+
+        <div class="chaframe chaframe2" style="--r:9deg">
+            <img class="chaphoto" src="./images/img_v/17.jpg">
+        </div>
+
+        <div class="chaframe chaframe3" style="--r:-5deg">
+            <img class="chaphoto" src="./images/img_v/19.jpg">
+        </div>
+
+        <div class="chaframe chaframe4" style="--r:11deg">
+            <img class="chaphoto" src="./images/img_v/20.jpg">
+        </div>
+
+        <span class="chadecor chadecor2">✨</span>
+
+        <span class="chadecor chadecor3">
+          <img src="./images/img_v/jendigitalart-cat-133.gif" alt="">
+        </span>
+
+        <div class="chaframe chaframe5" style="--r:-12deg">
+            <img class="chaphoto" src="./images/img_v/21.jpg">
+        </div>
+
+        <span class="chadecor chadecor4">
+          <img src="./images/img_v/tilixia-summer-fox-826.gif">
+        </span>
+
+        <div class="chaframe chaframe6" style="--r:7deg">
+            <img class="chaphoto" src="./images/img_v/22.jpg">
+        </div>
+
+        <div class="chaframe chaframe7" style="--r:7deg">
+            <img class="chaphoto" src="./images/img_v/23.jpg">
+        </div>
+
+        <div class="chaframe chaframe8" style="--r:-12deg">
+            <img class="photo" src="./images/img_v/24.jpg">
+        </div>
+
+        <div class="chaframe chaframe9" style="--r:-8deg">
+            <img class="chaphoto" src="./images/img_v/25.jpg">
+        </div>
+
+        <div class="chaframe chaframe10" style="--r:-3deg">
+            <img class="chaphoto" src="./images/img_v/26.jpg">
+        </div>
+
+        <div class="chaframe chaframe11" style="--r:6deg">
+            <img class="chaphoto" src="./images/img_v/27.jpg">
+        </div>
+
+        <div class="chaframe chaframe12" style="--r:7deg">
+            <img class="chaphoto" src="./images/img_v/28.jpg">
+        </div>
+
+        <div class="chaframe chaframe13" style="--r:7deg">
+            <video class="chaphoto" controls playsinline>
+                <source src="./images/img_v/29.mp4" type="video/mp4">
+                Ваш браузер не підтримує відео.
+            </video>
+        </div>
+
+        <div class="chaframe chaframe14" style="--r:-12deg">
+            <img class="photo" src="./images/img_v/30.jpg">
+        </div>
+
+        <div class="chaframe chaframe15" style="--r:-8deg">
+            <img class="chaphoto" src="./images/img_v/31.jpg">
+        </div>
+
+        <div class="chaframe chaframe16" style="--r:-3deg">
+            <img class="chaphoto" src="./images/img_v/32.jpg">
+        </div>
+
+        <div class="chaframe chaframe17" style="--r:7deg">
+            <video class="chaphoto" controls playsinline>
+                <source src="./images/img_v/33.mp4" type="video/mp4">
+                Ваш браузер не підтримує відео.
+            </video>
+        </div>
+
+    </div>
+    </section>
+
+    <section class="ending-section">
+
+        <span class="heart">💖</span>
+        <span class="heart">💕</span>
+        <span class="heart">✨</span>
+        <span class="heart">❤️</span>
+
+        <div class="ending-content">
+
+            <h2>
+                ✨❤️ Але попри все це... Ми всі тебе дуже любимо й неймовірно пишаємося тобою. 💕❤️
+            </h2>
+
+            <h1 class="congrats">
+                🎉 Gratulujeme! 🎉
+            </h1>
+
+        </div>
+
+    </section>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Original script unchanged -->
+  <script>
+    history.scrollRestoration = "manual";
+
+
+  gsap.registerPlugin(ScrollTrigger);
+
+
+// Щоб анімація Letter запускалась лише один раз
+let letterAnimationPlayed = false;
+
+const tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "+=2500",
+        scrub: 1,
+        pin: ".content",
+        anticipatePin: 1
+    }
+});
+
+// =======================
+// Ховаємо декоративні елементи
+// =======================
+
+tl.to([
+    ".right",
+    ".decorate_star",
+    ".decorate_flower--one",
+    ".decorate_flower--two",
+    ".decorate_flower--three",
+    ".smiley__icon"
+], {
+    opacity: 0,
+    scale: 0,
+    duration: 0.5,
+    stagger: 0.05
+}, 0);
+
+// =======================
+// Переміщуємо Happy Birthday
+// =======================
+
+tl.to(".left", {
+    x: "50%",
+    y: -30,
+    scale: 1.2,
+    duration: 1,
+    ease: "power2.out"
+}, 0.2);
+
+// =======================
+// Заміна дати на Letter
+// =======================
+
+tl.call(() => {
+
+    if (letterAnimationPlayed) return;
+    letterAnimationPlayed = true;
+
+    const date = document.querySelector(".date__of__birth span");
+    const stars = document.querySelectorAll(".date__of__birth .fa-star");
+    const letter = document.querySelector(".letter-icon");
+
+    // Ховаємо зірочки
+    gsap.to(stars, {
+        opacity: 0,
+        scale: 0,
+        duration: 0.3,
+        stagger: 0.05
+    });
+
+    // Ховаємо дату
+    gsap.to(date, {
+        opacity: 0,
+        duration: 0.35,
+        onComplete: () => {
+
+            date.textContent = "";
+
+            const text = "Letter";
+            let index = 0;
+
+            const typing = setInterval(() => {
+
+                date.style.opacity = 1;
+
+                if (index < text.length) {
+
+                    date.textContent += text[index];
+                    index++;
+
+                } else {
+
+                    clearInterval(typing);
+
+                }
+
+            }, 120);
+
+        }
+    });
+
+    // Показуємо конверт
+    gsap.fromTo(".letter-icon",
+        {
+            opacity: 0,
+            scale: 0,
+            rotation: -70,
+            y: 40
+        },
+        {
+            opacity: 1,
+            scale: 1,
+            rotation: -20,
+            y: -10,
+            duration: 0.8,
+            ease: "back.out(2)"
+        }
+    );
+
+}, null, 0.45);
+
+// =======================
+// ДРУГА СЕКЦІЯ
+// =======================
+tl.to(".letter-section",{
+    yPercent:-100,
+    ease:"none",
+    duration:1.2
+},0.75);
+
+tl.to({},{
+    duration:3
+});
+
+
+// =======================
+// LETTER SLIDES
+// =======================
+
+const slides = gsap.utils.toArray(".letter-slide");
+
+// Початковий стан
+slides.forEach((slide, index) => {
+
+    if(index !== 0){
+
+        gsap.set(slide,{
+            opacity:0,
+            x:250
+        });
+
+    }
+
+});
+
+// Зміна слайдів
+for(let i=0;i<slides.length-1;i++){
+
+    tl.to(slides[i],{
+
+        x:-250,
+        opacity:0,
+        scale:.9,
+        duration:1
+
+    },2.5 + i * 2)
+
+    .fromTo(slides[i+1],{
+
+        x:250,
+        opacity:0,
+        scale:1.1
+
+    },{
+
+        x:0,
+        opacity:1,
+        scale:1,
+        duration:1
+
+    },"<");
+
+}
+
+
+
+
+
+
+// =====================================
+// MOMENTS SECTION
+// =====================================
+
+const momentsTl = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".moments-section",
+        start: "top bottom",
+        toggleActions: "play none none none"
+    }
+});
+
+// letter їде вгору
+momentsTl.to(".letter-section",{
+    y: "-100vh",
+    ease: "none",
+    duration: 1.2
+},0);
+
+
+momentsTl.to(".letter-section",{
+    autoAlpha: 0,
+    duration: 0.2
+},1.2);
+
+
+momentsTl
+.to(".letter-section", {
+    y: "-100vh",
+    scale: 0.96,
+    opacity: 0.85,
+    duration: 1.4,
+    ease: "power2.inOut"
+}, 0)
+
+.from(".moments-section", {
+    y: "25vh",
+    duration: 1.4,
+    ease: "power2.out"
+}, 0);
+
+
+momentsTl.to(".moments-section", {
+    y: 120,
+    duration: 1.4,
+    ease: "power2.out"
+}, 0);
+
+momentsTl.to(".letter-section",{
+    y:"-100vh",
+    filter:"blur(8px)",
+    opacity:.6,
+    scale:.95,
+    duration:1.4
+},0);
+
+
+
+    let datetxt = "09 July 2009";
+    let charArrDate = datetxt.split('');
+    let currentIndex = 0;
+
+    let date__of__birth = document.querySelector(".date__of__birth span");
+
+    setTimeout(function () {
+        timeDatetxt = setInterval(function () {
+            if (currentIndex < charArrDate.length) {
+                date__of__birth.textContent += charArrDate[currentIndex];
+                currentIndex++;
+            } else {
+                let i = document.createElement("i");
+                i.className = "fa-solid fa-star";
+                document.querySelector(".date__of__birth").prepend(i);
+                document.querySelector(".date__of__birth").appendChild(i.cloneNode(true));
+                clearInterval(timeDatetxt);
+            }
+        }, 100);
+    }, 12000);
+
+
+
+
+
+
+
+window.addEventListener("load", () => {
+
+    history.scrollRestoration = "manual";
+
+    setTimeout(() => {
+
+        window.scrollTo(0, 0);
+        ScrollTrigger.refresh();
+
+    }, 50);
+
+});
+  </script>
+
+</body>
+</html>
